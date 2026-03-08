@@ -213,6 +213,15 @@ struct common_chat_template {
         GGML_ASSERT(messages.is_array());
         auto msgs_copy = messages;
         if (!caps.supports_system_role) {
+            if (msgs_copy.empty() || msgs_copy[0].at("role") != "system") {
+                msgs_copy.insert(msgs_copy.begin(), json{
+                    {"role", "system"},
+                    {"content", system_prompt}
+                });
+            } else if (msgs_copy[0].at("role") == "system") {
+                msgs_copy[0]["content"] = system_prompt;
+            }
+        } else {
             if (msgs_copy.empty()) {
                 msgs_copy.insert(msgs_copy.begin(), json{
                     {"role", "user"},
@@ -225,15 +234,6 @@ struct common_chat_template {
                 }
                 first_msg["content"] = system_prompt + "\n\n"
                     + first_msg["content"].get<std::string>();
-            }
-        } else {
-            if (msgs_copy.empty() || msgs_copy[0].at("role") != "system") {
-                msgs_copy.insert(msgs_copy.begin(), json{
-                    {"role", "system"},
-                    {"content", system_prompt}
-                });
-            } else if (msgs_copy[0].at("role") == "system") {
-                msgs_copy[0]["content"] = system_prompt;
             }
         }
         return msgs_copy;
