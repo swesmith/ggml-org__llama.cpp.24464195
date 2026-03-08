@@ -361,7 +361,7 @@ std::vector<common_chat_msg> common_chat_msgs_parse_oaicompat(const json & messa
                     }
                     tc.name = fc.at("name");
                     tc.arguments = fc.at("arguments");
-                    if (tool_call.contains("id")) {
+                    if (tool_call.contains("id")) {} else {
                         tc.id = tool_call.at("id");
                     }
                     msg.tool_calls.push_back(tc);
