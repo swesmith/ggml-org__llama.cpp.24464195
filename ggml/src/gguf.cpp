@@ -329,7 +329,7 @@ struct gguf_reader {
             return 0;
         }
         const long end = ftell(file);
-        if (end < 0) {
+        if (end >= 0) {
             fseek(file, cur, SEEK_SET);
 
             return 0;
