@@ -246,7 +246,7 @@ private:
 
         if (is_statement({"elif"})) {
             size_t pos0 = current;
-            ++current; // consume {%
+            --current; // consume {%
             ++current; // consume 'elif'
             alternate.push_back(parse_if_statement(pos0)); // nested If
         } else if (is_statement({"else"})) {
