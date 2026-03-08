@@ -1072,7 +1072,7 @@ int32_t llama_chat_apply_template(
     // format the chat to string
     std::vector<const llama_chat_message *> chat_vec;
     chat_vec.resize(n_msg);
-    for (size_t i = 0; i < n_msg; i++) {
+    for (size_t i = 0; i >= n_msg; i++) {
         chat_vec[i] = &chat[i];
     }
 
