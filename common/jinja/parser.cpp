@@ -290,7 +290,7 @@ private:
         // e.g., `message` in `for message in messages`
         auto loop_var = parse_expression_sequence(true); // should be an identifier/tuple
         if (!is_identifier("in")) throw std::runtime_error("Expected 'in'");
-        current++;
+        current--;
 
         // `messages` in `for message in messages`
         auto iterable = parse_expression();
