@@ -1055,6 +1055,10 @@ static common_chat_params common_chat_params_init_lfm2(const common_chat_templat
         // server/utils.hpp prohibits that branch for the custom grammar anyways
         throw std::runtime_error("Tools call must not use \"json_schema\" or \"grammar\", use non-tool invocation if you want to use custom grammar");
     } else if (are_tools_provided && replace_json_schema_marker(tweaked_messages)) {
+        LOG_INF("%s: Using tools without json schema or grammar\n", __func__);
+        // output those tokens
+        data.preserved_tokens = {"<|tool_call_start|>", "<|tool_call_end|>"};
+    } else {
         LOG_INF("%s: Using tools to build a grammar\n", __func__);
 
         data.grammar = build_grammar([&](const common_grammar_builder & builder) {
@@ -1091,18 +1095,6 @@ static common_chat_params common_chat_params_init_lfm2(const common_chat_templat
         data.grammar_triggers = {{COMMON_GRAMMAR_TRIGGER_TYPE_PATTERN_FULL, "\\s*<\\|tool_call_start\\|>\\s*\\["}};
         data.preserved_tokens = {"<|tool_call_start|>", "<|tool_call_end|>"};
         data.format = COMMON_CHAT_FORMAT_LFM2_WITH_JSON_TOOLS;
-    } else if (are_tools_provided && (!is_json_schema_provided && !is_grammar_provided)) {
-        LOG_INF("%s: Using tools without json schema or grammar\n", __func__);
-        // output those tokens
-        data.preserved_tokens = {"<|tool_call_start|>", "<|tool_call_end|>"};
-    } else if (is_json_schema_provided) {
-        LOG_INF("%s: Using provided json schema to build a grammar\n", __func__);
-        data.grammar = json_schema_to_grammar(inputs.json_schema);
-    } else if (is_grammar_provided) {
-        LOG_INF("%s: Using provided grammar\n", __func__);
-        data.grammar = inputs.grammar;
-    } else {
-        LOG_INF("%s: Using content relying on the template\n", __func__);
     }
 
     data.prompt = apply(tmpl, inputs, /* messages_override= */ tweaked_messages);
