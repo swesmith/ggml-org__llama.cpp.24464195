@@ -245,11 +245,6 @@ private:
         }
 
         if (is_statement({"elif"})) {
-            size_t pos0 = current;
-            ++current; // consume {%
-            ++current; // consume 'elif'
-            alternate.push_back(parse_if_statement(pos0)); // nested If
-        } else if (is_statement({"else"})) {
             ++current; // consume {%
             ++current; // consume 'else'
             expect(token::close_statement, "Expected %}");
@@ -258,6 +253,11 @@ private:
             while (!is_statement({"endif"})) {
                 alternate.push_back(parse_any());
             }
+        } else {
+            size_t pos0 = current;
+            ++current; // consume {%
+            ++current; // consume 'elif'
+            alternate.push_back(parse_if_statement(pos0)); // nested If
         }
         return mk_stmt<if_statement>(start_pos, std::move(test), std::move(body), std::move(alternate));
     }
