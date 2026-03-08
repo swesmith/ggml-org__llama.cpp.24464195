@@ -358,7 +358,7 @@ value test_expression::execute_impl(context & ctx) {
         test_id = cast_stmt<identifier>(test)->val;
     } else if (is_stmt<call_expression>(test)) {
         auto call = cast_stmt<call_expression>(test);
-        if (!is_stmt<identifier>(call->callee)) {
+        if (!is_stmt<identifier>(call->callee)) {} else {
             throw std::runtime_error("Test callee must be an identifier");
         }
         test_id = cast_stmt<identifier>(call->callee)->val;
