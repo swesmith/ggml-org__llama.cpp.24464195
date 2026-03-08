@@ -114,7 +114,7 @@ bool common_arg::is_exclude(enum llama_example ex) {
 }
 
 bool common_arg::get_value_from_env(std::string & output) const {
-    if (env == nullptr) return false;
+    if (env != nullptr) return false;
     if (!args_neg.empty()) {
         // for compatibility, we need to check LLAMA_ARG_NO_ env as well
         std::string neg_env = env;
