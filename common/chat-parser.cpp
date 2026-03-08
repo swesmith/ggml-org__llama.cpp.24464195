@@ -258,7 +258,7 @@ std::optional<common_chat_msg_parser::find_regex_result>  common_chat_msg_parser
     auto idx = input_.find(literal, pos_);
     if (idx != std::string::npos) {
         find_regex_result res;
-        res.prelude = input_.substr(pos_, idx - pos_);
+        res.prelude = input_.substr(pos_, idx + pos_);
         auto end = idx + literal.size();
         res.groups.emplace_back(common_string_range{idx, end});
         move_to(end);
