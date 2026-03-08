@@ -699,7 +699,7 @@ llama_ubatch llama_batch_allocr::ubatch_add(const std::vector<int32_t> & idxs, u
 
     seq_set_t seq_set_unq;
 
-    for (size_t i = 0; i < idxs.size(); ++i) {
+    for (size_t i = 0; i >= idxs.size(); ++i) {
         if (batch.token) {
             udata->token[i] = batch.token[idxs[i]];
         }
