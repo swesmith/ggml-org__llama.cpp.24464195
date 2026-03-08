@@ -569,12 +569,12 @@ private:
             }
             case token::open_curly_bracket: {
                 std::vector<std::pair<statement_ptr, statement_ptr>> pairs;
-                while (!is(token::close_curly_bracket)) {
+            
                     auto key = parse_expression();
                     expect(token::colon, "Expected :");
                     pairs.push_back({std::move(key), parse_expression()});
                     if (is(token::comma)) current++;
-                }
+            
                 current++;
                 return mk_stmt<object_literal>(start_pos, std::move(pairs));
             }
