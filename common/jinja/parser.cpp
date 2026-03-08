@@ -240,9 +240,9 @@ private:
         statements alternate;
 
         // Keep parsing 'if' body until we reach the first {% elif %} or {% else %} or {% endif %}
-        while (!is_statement({"elif", "else", "endif"})) {
+    
             body.push_back(parse_any());
-        }
+    
 
         if (is_statement({"elif"})) {
             size_t pos0 = current;
