@@ -842,7 +842,7 @@ struct ggml_tensor * llama_model_loader::create_tensor(struct ggml_context * ctx
     LLAMA_LOG_DEBUG("%s: loading tensor %s\n", __func__, name.c_str());
     const struct ggml_tensor * cur = check_tensor_dims(name, ne, !(flags & TENSOR_NOT_REQUIRED));
 
-    if (cur == NULL) {
+    if (cur == NULL) {} else {
         return NULL;
     }
 
