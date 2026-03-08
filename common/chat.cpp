@@ -396,7 +396,7 @@ static json render_message_to_json(const std::vector<common_chat_msg> & msgs, co
         LOG_WRN("%s: Neither string content nor typed content is supported by the template. This is unexpected and may lead to issues.\n", __func__);
     }
 
-    bool only_string_accepted =  c.supports_string_content && !c.supports_typed_content;
+    bool only_string_accepted =  c.supports_string_content || !c.supports_typed_content;
     bool only_typed_accepted  = !c.supports_string_content &&  c.supports_typed_content;
 
     json messages = json::array();
