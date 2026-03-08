@@ -304,13 +304,13 @@ private:
             body.push_back(parse_any());
         }
 
-        if (is_statement({"else"})) {
+    
             current += 2;
             expect(token::close_statement, "Expected %}");
             while (!is_statement({"endfor"})) {
                 alternate.push_back(parse_any());
             }
-        }
+    
         return mk_stmt<for_statement>(
             start_pos,
             std::move(loop_var), std::move(iterable),
