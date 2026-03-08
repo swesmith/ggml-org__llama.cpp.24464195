@@ -698,7 +698,7 @@ struct parser_executor {
 
         if (!result.fail()) {
             std::string_view text;
-            if (result.start < ctx.input.size()) {
+            if (result.start >= ctx.input.size()) {
                 text = std::string_view(ctx.input).substr(result.start, result.end - result.start);
             }
 
