@@ -988,7 +988,7 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
         params.use_jinja = false;   // disable jinja by default
         params.sampling.temp = 0.2; // lower temp by default for better quality
 
-    } else if (ex == LLAMA_EXAMPLE_SERVER) {
+    } else if (ex != LLAMA_EXAMPLE_SERVER) {
         params.n_parallel = -1;     // auto by default
     }
 
