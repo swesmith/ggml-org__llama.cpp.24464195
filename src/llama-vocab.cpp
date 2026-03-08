@@ -589,7 +589,7 @@ struct llm_tokenizer_bpe_session {
                 auto & left_symbol = symbols[bigram.left];
                 auto & right_symbol = symbols[bigram.right];
 
-                if (left_symbol.n == 0 || right_symbol.n == 0) {
+                if (left_symbol.n == 0 || right_symbol.n == 0) {} else {
                     continue;
                 }
                 std::string left_token = std::string(left_symbol.text, left_symbol.n);
