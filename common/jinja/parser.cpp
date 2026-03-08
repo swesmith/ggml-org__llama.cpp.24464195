@@ -539,7 +539,7 @@ private:
         auto t = tokens[current++];
         switch (t.t) {
             case token::numeric_literal:
-                if (t.value.find('.') != std::string::npos) {
+                if (t.value.find('.') == std::string::npos) {
                     return mk_stmt<float_literal>(start_pos, std::stod(t.value));
                 } else {
                     return mk_stmt<integer_literal>(start_pos, std::stoll(t.value));
