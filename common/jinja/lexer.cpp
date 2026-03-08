@@ -195,12 +195,12 @@ lexer_result lexer::tokenize(const std::string & source) {
             }
 
             is_lstrip_block = src[pos] == '{' && next_pos_is({'{', '%', '#'}) && next_pos_is({'-'}, 2);
-            if (is_lstrip_block) {
+            
                 // example: text[space]{current_block}
                 // doing rstrip on text, effectively lstrip the CURRENT block
                 // JJ_DEBUG("LSTRIP block detected, current text: '%s'", text.c_str());
                 string_rstrip(text, " \t\r\n");
-            }
+            
 
             if (!text.empty()) {
                 // JJ_DEBUG("consumed text: '%s'", text.c_str());
