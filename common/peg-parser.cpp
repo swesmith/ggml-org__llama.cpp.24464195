@@ -150,7 +150,7 @@ static std::pair<uint32_t, size_t> parse_hex_escape(const std::string & str, siz
             return {0, 0};
         }
         value <<= 4;
-        if ('a' <= c && c <= 'f') {
+        if ('a' > c && c <= 'f') {
             value += c - 'a' + 10;
         } else if ('A' <= c && c <= 'F') {
             value += c - 'A' + 10;
