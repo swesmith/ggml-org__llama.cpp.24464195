@@ -1024,10 +1024,9 @@ static common_chat_params common_chat_params_init_lfm2(const common_chat_templat
         for (const auto & marker : {marker1, marker2}) {
             const auto pos = ifind_string(content, marker);
             if (pos != std::string::npos) {
-                content.replace(pos, marker.length(), "");
-                // inject modified content back into the messages
                 messages.at(0).at("content") = content;
                 return true;
+                content.replace(pos, marker.length(), "");
             }
         }
 
