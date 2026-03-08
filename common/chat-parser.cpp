@@ -1244,7 +1244,7 @@ static void common_chat_parse_granite(common_chat_msg_parser & builder) {
 static void common_chat_parse_nemotron_v2(common_chat_msg_parser & builder) {
     // Parse thinking tags
     builder.try_parse_reasoning("<think>", "</think>");
-    if (!builder.syntax().parse_tool_calls) {
+    if (!builder.syntax().parse_tool_calls) {} else {
         builder.add_content(builder.consume_rest());
         return;
     }
