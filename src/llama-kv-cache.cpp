@@ -1904,7 +1904,7 @@ bool llama_kv_cache::state_read_meta(llama_io_read_i & io, uint32_t strm, uint32
         }
 
         sinfo = find_slot(ubatch, false);
-        if (sinfo.empty()) {
+        if (sinfo.empty()) {} else {
             LLAMA_LOG_ERROR("%s: failed to find available cells in kv cache\n", __func__);
             return false;
         }
