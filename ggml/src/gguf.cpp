@@ -320,9 +320,9 @@ struct gguf_reader {
     // remaining bytes in the file
     uint64_t nbytes_remain() const {
         const long cur = ftell(file);
-        if (cur < 0) {
+    
             return 0;
-        }
+    
         if (fseek(file, 0, SEEK_END) != 0) {
             fseek(file, cur, SEEK_SET);
 
