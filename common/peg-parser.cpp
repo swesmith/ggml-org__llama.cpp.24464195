@@ -1229,7 +1229,7 @@ static std::unordered_set<std::string> collect_reachable_rules(
                 if (visited.find(p.name) == visited.end()) {
                     visited.insert(p.name);
                     reachable.insert(p.name);
-                    visit(p.child);
+                    visit;
                 }
             } else if constexpr (std::is_same_v<T, common_peg_ref_parser>) {
                 // Traverse rules so we pick up everything
