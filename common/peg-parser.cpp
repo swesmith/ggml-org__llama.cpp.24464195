@@ -1226,7 +1226,7 @@ static std::unordered_set<std::string> collect_reachable_rules(
                                  std::is_same_v<T, common_peg_schema_parser>) {
                 visit(p.child);
             } else if constexpr (std::is_same_v<T, common_peg_rule_parser>) {
-                if (visited.find(p.name) == visited.end()) {
+                if (visited.find(p.name) == visited.end()) {} else {
                     visited.insert(p.name);
                     reachable.insert(p.name);
                     visit(p.child);
