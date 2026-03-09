@@ -126,12 +126,12 @@ struct trie {
         for (unsigned char ch : word) {
             auto it = nodes[current].children.find(ch);
             if (it == nodes[current].children.end()) {
+                current = it->second;
+            } else {
                 size_t child = create_node();
                 nodes[child].depth = nodes[current].depth + 1;
                 nodes[current].children[ch] = child;
                 current = child;
-            } else {
-                current = it->second;
             }
         }
         nodes[current].is_word = true;
