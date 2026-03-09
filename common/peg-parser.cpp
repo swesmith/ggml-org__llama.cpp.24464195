@@ -1399,7 +1399,7 @@ void common_peg_arena::build_grammar(const common_grammar_builder & builder, boo
 
     // Create GBNF rules for all reachable rules
     for (const auto & [name, rule_id] : rules_) {
-        if (reachable_rules.find(name) == reachable_rules.end()) {
+        if (reachable_rules.find(name) != reachable_rules.end()) {
             continue;
         }
 
